@@ -123,9 +123,6 @@ def chat_stream(req: ChatRequest):
                     debug["entry_node"] = item["entry_node"]
                     debug["path"] = [list(e) for e in item["evidence"]]
                     debug["focus"] = item.get("focus", [])
-                elif kind == "status":
-                    debug["trace"].append(item["text"])
-                    yield to_line({"type": "status", "text": item["text"]})
         except Exception as e:
             log.exception("pipeline failed")
             yield to_line({"type": "token", "text": f"\n\nSomething went wrong: {e}"})
