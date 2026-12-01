@@ -1,0 +1,48 @@
+@import 'tailwindcss';
+@plugin '@tailwindcss/typography';
+
+@theme {
+	--color-brand-teal: #007073;
+	--color-brand-teal-50: #f2f8f8;
+	--color-brand-orange: #c05818;
+	--color-brand-ink: #413e3a;
+}
+
+html,
+body {
+	background: #ffffff;
+	color: var(--color-brand-ink);
+	font-feature-settings:
+		'cv11',
+		'ss01',
+		'ss03';
+}
+
+/* Match prose colors to the brand ink + teal links. */
+.prose {
+	color: var(--color-brand-ink);
+}
+.prose a {
+	color: var(--color-brand-teal);
+	text-decoration-color: color-mix(in srgb, var(--color-brand-teal) 40%, transparent);
+}
+.prose a:hover {
+	text-decoration-color: var(--color-brand-teal);
+}
+.prose code {
+	background: var(--color-brand-teal-50);
+	color: var(--color-brand-ink);
+	padding: 0.1em 0.35em;
+	border-radius: 0.3em;
+	font-weight: 500;
+}
+.prose pre {
+	background: #fafafa;
+	color: var(--color-brand-ink);
+	border: 1px solid #ececec;
+}
+.prose blockquote {
+	border-left-color: var(--color-brand-orange);
+	color: color-mix(in srgb, var(--color-brand-ink) 80%, transparent);
+	font-style: normal;
+}
