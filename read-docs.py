@@ -33,6 +33,7 @@ embeddings = OpenAIEmbeddings(
     check_embedding_ctx_length=False,
 )
 
+GRAPH_PATH = 'ordinance_graph.graphml'
 PROCESSED_LOG = Path("processed_files.txt")
 processed = set(PROCESSED_LOG.read_text().splitlines()) if PROCESSED_LOG.exists() else set()
 
@@ -40,7 +41,11 @@ from langchain_community.document_loaders import PyMuPDFLoader
 
 pdf_dir = Path("Ordinances2026")
 docs = []
-G = nx.MultiDiGraph()
+
+try:
+    G = nx.read_graphml(GRAPH_PATH, force_multigraph=True)
+except FileNotFoundError:
+    G = nx.MultiDiGraph()
 
 for pdf_path in sorted(pdf_dir.glob("*.pdf")): #[:3]
     if pdf_path.name in processed:
@@ -72,7 +77,7 @@ for pdf_path in sorted(pdf_dir.glob("*.pdf")): #[:3]
     G.add_edge(response['parsed'].ordinance_number, response['parsed'].ordinance_name, relation="officially_named")
     G.add_edge(response['parsed'].ordinance_number, response['parsed'].moved_by, relation="moved_by")
     G.add_edge(response['parsed'].ordinance_number, response['parsed'].seconded_by, relation="seconded_by")
-    G.add_edge(response['parsed'].ordinance_number, response['parsed'].approval_date, relation="approved_on")
+    G.add_edge(response['parsed'].ordinance_number, str(response['parsed'].approval_date), relation="approved_on")
     G.add_edge(response['parsed'].ordinance_number, response['parsed'].file_name, relation="file_located_at")
     G.add_edge(response['parsed'].ordinance_number, response['parsed'].summary, relation="summarized_as")
 

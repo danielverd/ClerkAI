@@ -72,9 +72,6 @@ python read-docs.py
 Files listed in `processed_files.txt` are skipped. To rebuild from scratch, delete
 `processed_files.txt` and `ordinance_graph.graphml` first.
 
-> **Known issue:** `read-docs.py` starts from an empty graph on each run and overwrites
-> `ordinance_graph.graphml`, so ordinances from earlier runs are lost. Until that's fixed,
-> rebuild from scratch rather than ingesting in batches.
 
 ### 2. Start the API
 
